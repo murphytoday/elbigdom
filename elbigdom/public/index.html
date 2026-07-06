@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Bigdom — Portal de Barbearias</title>
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <!-- ====== HEADER ====== -->
+    <header id="header">
+        <div class="header-inner">
+            <div class="logo" onclick="navigate('home')">
+                <span class="logo-mark">✦</span>
+                <span class="logo-text">El Bigdom</span>
+            </div>
+
+            <!-- Menu Desktop -->
+            <nav class="nav-desktop">
+                <ul id="nav-desktop-list">
+                    <li><button onclick="navigate('home')" class="nav-link active" data-target="home">Home</button></li>
+                    <li><button onclick="navigate('sobre')" class="nav-link" data-target="sobre">Sobre</button></li>
+                    <li><button onclick="navigate('servicos')" class="nav-link" data-target="servicos">Serviços</button></li>
+                    <li><button onclick="navigate('agendamento')" class="nav-link" data-target="agendamento">Agendar</button></li>
+                    <li><button onclick="navigate('contato')" class="nav-link" data-target="contato">Contato</button></li>
+                </ul>
+            </nav>
+
+            <!-- User Area -->
+            <div id="user-area">
+                <button class="btn-primary" onclick="toggleModal('login-modal')">Entrar</button>
+            </div>
+
+            <!-- Hamburger -->
+            <button class="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div class="nav-mobile" id="nav-mobile">
+            <ul id="mobile-nav-list">
+                <li><button onclick="navigate('home'); closeMobileMenu()" class="nav-link" data-target="home">Home</button></li>
+                <li><button onclick="navigate('sobre'); closeMobileMenu()" class="nav-link" data-target="sobre">Sobre</button></li>
+                <li><button onclick="navigate('servicos'); closeMobileMenu()" class="nav-link" data-target="servicos">Serviços</button></li>
+                <li><button onclick="navigate('agendamento'); closeMobileMenu()" class="nav-link" data-target="agendamento">Agendar</button></li>
+                <li><button onclick="navigate('contato'); closeMobileMenu()" class="nav-link" data-target="contato">Contato</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ===== HOME ===== -->
+    <main id="home" class="page-content active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg"><div class="hero-grain"></div></div>
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    <span>Plataforma Premium de Barbearias</span>
+                    <span class="eyebrow-line"></span>
+                </div>
+                <h1 class="hero-title">
+                    <span>Seu estilo</span>
+                    <em class="italic-line">começa na</em>
+                    <span>cadeira certa.</span>
+                </h1>
+                <p class="hero-sub">Cortes modernos, barbeiros experientes e uma experiência premium. Todas as melhores barbearias da cidade em um só lugar.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary btn-large" onclick="navigate('agendamento')">Agendar Agora</button>
+                    <button class="btn-ghost btn-large" onclick="navigate('sobre')">Conheça o Projeto</button>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <div class="scroll-dot"></div>
+                <span>Role para ver</span>
+            </div>
+        </section>
+
+        <!-- Ticker -->
+        <div class="ticker-wrapper">
+            <div class="ticker-track">
+                <span>Corte de Cabelo</span><span class="ticker-sep">✦</span>
+                <span>Barboterapia</span><span class="ticker-sep">✦</span>
+                <span>Toalha Quente</span><span class="ticker-sep">✦</span>
+                <span>Pigmentação de Barba</span><span class="ticker-sep">✦</span>
+                <span>Platinado</span><span class="ticker-sep">✦</span>
+                <span>Hidratação Capilar</span><span class="ticker-sep">✦</span>
+                <span>Sobrancelha na Navalha</span><span class="ticker-sep">✦</span>
+                <span>Fade Perfeito</span><span class="ticker-sep">✦</span>
+                <!-- repetido para efeito infinito -->
+                <span>Corte de Cabelo</span><span class="ticker-sep">✦</span>
+                <span>Barboterapia</span><span class="ticker-sep">✦</span>
+                <span>Toalha Quente</span><span class="ticker-sep">✦</span>
+                <span>Pigmentação de Barba</span><span class="ticker-sep">✦</span>
+                <span>Platinado</span><span class="ticker-sep">✦</span>
+                <span>Hidratação Capilar</span><span class="ticker-sep">✦</span>
+                <span>Sobrancelha na Navalha</span><span class="ticker-sep">✦</span>
+                <span>Fade Perfeito</span><span class="ticker-sep">✦</span>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">+12k</div>
+                    <div class="stat-label">Clientes atendidos</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">+40</div>
+                    <div class="stat-label">Barbearias parceiras</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">Avaliação média ★</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Anos no mercado</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barbearias em destaque -->
+        <section class="featured-section">
+            <div class="section-header">
+                <div class="section-tag">✦ Parceiras Selecionadas</div>
+                <h2 class="section-title">Barbearias em Destaque</h2>
+                <p class="section-sub">Somente os melhores estabelecimentos passam pelo nosso critério de curadoria.</p>
+            </div>
+            <div class="barbershop-grid">
+                <div class="barber-card" onclick="preencherAgendamento('Navalha de Ouro')">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" alt="Navalha de Ouro">
+                        <div class="card-badge">Top Parceiro</div>
+                        <div class="card-overlay"><span class="card-cta-text">Agendar →</span></div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-meta">
+                            <span class="card-rating">★ 5.0</span>
+                            <span class="card-tag">Clássico</span>
+                        </div>
+                        <h3>Navalha de Ouro</h3>
+                        <p>Especialistas em cortes clássicos e barboterapia premium. Ambiente climatizado com cerveja artesanal.</p>
+                        <button class="btn-card">Agendar nesta barbearia</button>
+                    </div>
+                </div>
+                <div class="barber-card" onclick="preencherAgendamento('Barbearia Ribeiro')">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Barbearia Ribeiro">
+                        <div class="card-badge">Mais Buscado</div>
+                        <div class="card-overlay"><span class="card-cta-text">Agendar →</span></div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-meta">
+                            <span class="card-rating">★ 4.9</span>
+                            <span class="card-tag">Moderno</span>
+                        </div>
+                        <h3>Barbearia Ribeiro</h3>
+                        <p>Modernidade e tradição no mesmo lugar. Focados em fades perfeitos e pigmentação de barba.</p>
+                        <button class="btn-card">Agendar nesta barbearia</button>
+                    </div>
+                </div>
+                <div class="barber-card" onclick="preencherAgendamento('Cortes & Cia Elite')">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" alt="Cortes & Cia Elite">
+                        <div class="card-overlay"><span class="card-cta-text">Agendar →</span></div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-meta">
+                            <span class="card-rating">★ 4.8</span>
+                            <span class="card-tag">Urbano</span>
+                        </div>
+                        <h3>Cortes & Cia Elite</h3>
+                        <p>O estilo urbano na ponta da tesoura. Profissionais premiados e atendimento rápido e eficiente.</p>
+                        <button class="btn-card">Agendar nesta barbearia</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Strip -->
+        <section class="cta-strip">
+            <div class="cta-strip-inner">
+                <div class="cta-text-block">
+                    <p class="cta-eyebrow">Pronto para o próximo nível?</p>
+                    <h2>Reserve o seu horário agora mesmo.</h2>
+                </div>
+                <button class="btn-primary btn-large" onclick="navigate('agendamento')">Agendar Agora</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== SOBRE ===== -->
+    <main id="sobre" class="page-content">
+        <section class="inner-hero">
+            <div class="section-tag">✦ Nossa História</div>
+            <h2>Sobre a <em>El Bigdom</em></h2>
+            <p>Conectando clientes exigentes a profissionais de elite.</p>
+        </section>
+        <section class="about-section">
+            <div class="about-grid">
+                <div class="about-image-col">
+                    <div class="about-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Barbearia Premium">
+                        <div class="about-image-accent"></div>
+                    </div>
+                </div>
+                <div class="about-text-col">
+                    <h3>O maior ecossistema de estética masculina</h3>
+                    <p>A <strong>El Bigdom</strong> não é apenas uma plataforma de agendamento — somos o elo entre homens que se cuidam e os profissionais que entendem de estilo.</p>
+                    <p>Reunimos as melhores barbearias da cidade após um rigoroso processo de curadoria. Cada parceiro passou por avaliações de técnica, ambiente, atendimento e higiene.</p>
+                    <p>Seja você fã do corte clássico social, de um degradê moderno ou de uma barba bem desenhada na toalha quente — nosso sistema encontra a barbearia ideal e agenda seu horário sem complicação.</p>
+                    <div class="about-pills">
+                        <span>Curadoria rigorosa</span>
+                        <span>Agendamento sem filas</span>
+                        <span>Avaliação verificada</span>
+                        <span>Cancelamento fácil</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== SERVIÇOS (NOVO - SEM PREÇOS, INSPIRADO NA BARBEARIA CLUBE) ===== -->
+    <main id="servicos" class="page-content">
+        <section class="inner-hero">
+            <div class="section-tag">✦ Nossas Especialidades</div>
+            <h2>Arte & <em>Técnica</em></h2>
+            <p>Cada serviço é executado com precisão, produtos premium e a dedicação que você merece.</p>
+        </section>
+
+        <section class="services-section">
+            <div class="container">
+                <!-- FILTROS -->
+                <div class="service-filters text-center mb-5">
+                    <button class="filter-btn active" data-filter="all" onclick="filterServices('all')">Todos</button>
+                    <button class="filter-btn" data-filter="cabelo" onclick="filterServices('cabelo')">Cabelo</button>
+                    <button class="filter-btn" data-filter="barba" onclick="filterServices('barba')">Barba</button>
+                    <button class="filter-btn" data-filter="estetica" onclick="filterServices('estetica')">Estética</button>
+                </div>
+
+                <!-- GRID DE SERVIÇOS -->
+                <div class="services-grid-detailed">
+                    <!-- 1. Corte de Cabelo -->
+                    <div class="service-detail-card" data-category="cabelo">
+                        <div class="service-detail-image">
+                            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80" alt="Corte de Cabelo">
+                            <span class="service-detail-badge">Mais Procurado</span>
+                        </div>
+                        <div class="service-detail-content">
+                            <h3>Corte de Cabelo <span class="service-detail-tag">Visagismo</span></h3>
+                            <p>Muito além de um simples corte. Nossos mestres analisam o formato do seu rosto, seu estilo e personalidade para criar um visual único e que valoriza seus traços. Técnicas que vão do clássico ao moderno.</p>
+                            <div class="service-detail-meta">
+                                <span><i class="bi bi-clock"></i> Duração: 45 min</span>
+                                <span><i class="bi bi-star-fill"></i> 5.0 (120 avaliações)</span>
+                            </div>
+                            <button class="btn-primary btn-saiba-mais" onclick="abrirModalServico('Corte de Cabelo')">Saiba Mais →</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Barboterapia -->
+                    <div class="service-detail-card" data-category="barba">
+                        <div class="service-detail-image">
+                            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" alt="Barboterapia">
+                            <span class="service-detail-badge" style="background:var(--gold);color:#000;">Premium</span>
+                        </div>
+                        <div class="service-detail-content">
+                            <h3>Barboterapia <span class="service-detail-tag">Toalha Quente</span></h3>
+                            <p>O ritual completo de cuidado masculino. Inclui toalha quente, massagem facial, alinhamento preciso e pigmentação de falhas. Uma experiência terapêutica que deixa sua barba impecável e com aspecto saudável.</p>
+                            <div class="service-detail-meta">
+                                <span><i class="bi bi-clock"></i> Duração: 50 min</span>
+                                <span><i class="bi bi-star-fill"></i> 4.9 (85 avaliações)</span>
+                            </div>
+                            <button class="btn-primary btn-saiba-mais" onclick="abrirModalServico('Barba Completa')">Saiba Mais →</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Combo Completo -->
+                    <div class="service-detail-card" data-category="cabelo" data-category="barba">
+                        <div class="service-detail-image">
+                            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Combo Completo">
+                            <span class="service-detail-badge" style="background:var(--gold);color:#000;">Exclusivo</span>
+                        </div>
+                        <div class="service-detail-content">
+                            <h3>Combo Completo <span class="service-detail-tag">Cabelo + Barba</span></h3>
+                            <p>A experiência definitiva. Unimos o melhor dos dois mundos em um único atendimento. Você sai com o visual renovado por completo, com a harmonia perfeita entre o corte e a barba.</p>
+                            <div class="service-detail-meta">
+                                <span><i class="bi bi-clock"></i> Duração: 90 min</span>
+                                <span><i class="bi bi-star-fill"></i> 5.0 (200 avaliações)</span>
+                            </div>
+                            <button class="btn-primary btn-saiba-mais" onclick="abrirModalServico('Combo (Cabelo + Barba)')">Saiba Mais →</button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Design de Sobrancelha -->
+                    <div class="service-detail-card" data-category="estetica">
+                        <div class="service-detail-image">
+                            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Sobrancelha">
+                            <span class="service-detail-badge">Express</span>
+                        </div>
+                        <div class="service-detail-content">
+                            <h3>Design de Sobrancelha <span class="service-detail-tag">Navalha</span></h3>
+                            <p>Alinhamento e modelagem com navalha ou cera, realçando seu olhar. Uma técnica precisa que valoriza a estrutura do seu rosto com um acabamento impecável e duradouro.</p>
+                            <div class="service-detail-meta">
+                                <span><i class="bi bi-clock"></i> Duração: 20 min</span>
+                                <span><i class="bi bi-star-fill"></i> 4.8 (40 avaliações)</span>
+                            </div>
+                            <button class="btn-primary btn-saiba-mais" onclick="abrirModalServico('Estética')">Saiba Mais →</button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Pigmentação de Barba -->
+                    <div class="service-detail-card" data-category="barba">
+                        <div class="service-detail-image">
+                            <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=600&q=80" alt="Pigmentação">
+                            <span class="service-detail-badge" style="background:var(--gold);color:#000;">Destaque</span>
+                        </div>
+                        <div class="service-detail-content">
+                            <h3>Pigmentação de Barba <span class="service-detail-tag">Cor e Volume</span></h3>
+                            <p>Preencha falhas e uniformize a cor da sua barba com pigmentos de alta qualidade. O resultado é natural e dura semanas, ideal para quem busca mais densidade ou cobrir os fios grisalhos.</p>
+                            <div class="service-detail-meta">
+                                <span><i class="bi bi-clock"></i> Duração: 30 min</span>
+                                <span><i class="bi bi-star-fill"></i> 4.7 (60 avaliações)</span>
+                            </div>
+                            <button class="btn-primary btn-saiba-mais" onclick="abrirModalServico('Barba Completa')">Saiba Mais →</button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Hidratação Capilar -->
+                    <div class="service-detail-card" data-category="estetica">
+                        <div class="service-detail-image">
+                            <img src="https://images.unsplash.com/photo-1560869713-7d0a2943084e?auto=format&fit=crop&w=600&q=80" alt="Hidratação">
+                            <span class="service-detail-badge">Relax</span>
+                        </div>
+                        <div class="service-detail-content">
+                            <h3>Hidratação Capilar <span class="service-detail-tag">Nutrição</span></h3>
+                            <p>Um tratamento profundo com produtos de alta performance para nutrir, reparar e dar brilho aos fios. Perfeito para quem usa químicas ou tem cabelos ressecados pelo dia a dia.</p>
+                            <div class="service-detail-meta">
+                                <span><i class="bi bi-clock"></i> Duração: 40 min</span>
+                                <span><i class="bi bi-star-fill"></i> 4.9 (95 avaliações)</span>
+                            </div>
+                            <button class="btn-primary btn-saiba-mais" onclick="abrirModalServico('Estética')">Saiba Mais →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== AGENDAMENTO ===== -->
+    <main id="agendamento" class="page-content">
+        <section class="inner-hero">
+            <div class="section-tag"><i class="bi bi-calendar-plus"></i> Próximo Corte</div>
+            <h2>Agende seu <em>Horário</em></h2>
+            <p>Escolha a barbearia e o serviço desejado.</p>
+        </section>
+
+        <section class="form-section">
+            <div class="form-wrap">
+                <form onsubmit="realizarAgendamento(event)" autocomplete="off">
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="select-barbearia">Barbearia Parceira</label>
+                            <div class="select-wrap">
+                                <select id="select-barbearia" required onchange="carregarServicosPorBarbearia()">
+                                    <option value="">Selecione uma barbearia...</option>
+                                </select>
+                                <span class="select-arrow">↓</span>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label for="select-servico">Serviço Desejado</label>
+                            <div class="select-wrap">
+                                <select id="select-servico" required>
+                                    <option value="">Selecione um serviço...</option>
+                                </select>
+                                <span class="select-arrow">↓</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="input-data">Data</label>
+                            <input type="date" id="input-data" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="input-horario">Horário</label>
+                            <input type="time" id="input-horario" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit-form">
+                        <span>Confirmar Agendamento</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </form>
+                <div class="form-note">
+                    <span class="note-icon">✦</span>
+                    <span>Você receberá a confirmação por e‑mail e poderá pagar online.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== CONTATO ===== -->
+    <main id="contato" class="page-content">
+        <section class="inner-hero">
+            <div class="section-tag">✦ Fale com a gente</div>
+            <h2>Entre em <em>Contato</em></h2>
+            <p>Dúvidas sobre o sistema El Bigdom ou quer ser uma barbearia parceira?</p>
+        </section>
+        <section class="contact-layout">
+            <div class="contact-info">
+                <h3>Venha fazer parte da rede.</h3>
+                <p>Se você é proprietário de uma barbearia e quer ter acesso a milhares de clientes qualificados, o credenciamento na plataforma El Bigdom é o próximo passo.</p>
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="bi bi-envelope"></i></div>
+                        <div>
+                            <strong>E-mail</strong>
+                            <span>contato@elbigdom.com.br</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="bi bi-geo-alt"></i></div>
+                        <div>
+                            <strong>Localização</strong>
+                            <span>Palmas, Tocantins — Brasil</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="bi bi-clock"></i></div>
+                        <div>
+                            <strong>Resposta em até</strong>
+                            <span>24 horas úteis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-wrap form-wrap--contact">
+                <form onsubmit="enviarContato(event)" autocomplete="off">
+                    <div class="field-group">
+                        <label for="contato-nome">Nome Completo</label>
+                        <input type="text" id="contato-nome" required placeholder="Seu nome completo">
+                    </div>
+                    <div class="field-group">
+                        <label for="contato-email">E-mail</label>
+                        <input type="email" id="contato-email" required placeholder="seuemail@exemplo.com">
+                    </div>
+                    <div class="field-group">
+                        <label for="contato-mensagem">Mensagem</label>
+                        <textarea id="contato-mensagem" rows="5" required placeholder="Como podemos ajudar?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit-form">
+                        <span>Enviar Mensagem</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== ADMIN ===== -->
+    <main id="admin" class="page-content">
+        <section class="inner-hero">
+            <div class="section-tag"><i class="bi bi-shield-lock"></i> Área Restrita</div>
+            <h2>Painel <em>Administrativo</em></h2>
+            <p>Gerencie barbearias, usuários e agendamentos da plataforma.</p>
+        </section>
+
+        <div class="container pb-5">
+            <!-- Cards estatísticas -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3 col-sm-6">
+                    <div class="dashboard-card text-center">
+                        <div class="card-icon"><i class="bi bi-building"></i></div>
+                        <div class="card-number">48</div>
+                        <div class="card-label">Barbearias</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="dashboard-card text-center">
+                        <div class="card-icon"><i class="bi bi-people"></i></div>
+                        <div class="card-number">1.234</div>
+                        <div class="card-label">Clientes</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="dashboard-card text-center">
+                        <div class="card-icon"><i class="bi bi-calendar-check"></i></div>
+                        <div class="card-number">326</div>
+                        <div class="card-label">Agendamentos (mês)</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="dashboard-card text-center">
+                        <div class="card-icon"><i class="bi bi-currency-dollar"></i></div>
+                        <div class="card-number">R$ 12.480</div>
+                        <div class="card-label">Receita (mês)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico simples -->
+            <div class="dashboard-card mb-5">
+                <h5 class="text-gold mb-3">Agendamentos por dia (última semana)</h5>
+                <div class="d-flex align-items-end gap-3" style="height: 150px;">
+                    <div style="flex:1; text-align:center;"><div style="height:100px; background:var(--gold); width:100%; border-radius:4px 4px 0 0;"></div><small class="text-muted">Seg</small></div>
+                    <div style="flex:1; text-align:center;"><div style="height:130px; background:var(--gold); width:100%; border-radius:4px 4px 0 0;"></div><small class="text-muted">Ter</small></div>
+                    <div style="flex:1; text-align:center;"><div style="height:70px; background:var(--gold); width:100%; border-radius:4px 4px 0 0;"></div><small class="text-muted">Qua</small></div>
+                    <div style="flex:1; text-align:center;"><div style="height:150px; background:var(--gold); width:100%; border-radius:4px 4px 0 0;"></div><small class="text-muted">Qui</small></div>
+                    <div style="flex:1; text-align:center;"><div style="height:90px; background:var(--gold); width:100%; border-radius:4px 4px 0 0;"></div><small class="text-muted">Sex</small></div>
+                    <div style="flex:1; text-align:center;"><div style="height:110px; background:var(--gold); width:100%; border-radius:4px 4px 0 0;"></div><small class="text-muted">Sáb</small></div>
+                    <div style="flex:1; text-align:center;"><div style="height:40px; background:var(--gold); width:100%; border-radius:4px 4px 0 0;"></div><small class="text-muted">Dom</small></div>
+                </div>
+            </div>
+
+            <!-- Botões de adicionar -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <button class="btn-primary w-100" onclick="abrirModalBarbearia()"><i class="bi bi-plus-circle"></i> Adicionar Barbearia</button>
+                </div>
+                <div class="col-md-6">
+                    <button class="btn-primary w-100" onclick="abrirModalServico()"><i class="bi bi-plus-circle"></i> Adicionar Serviço</button>
+                </div>
+            </div>
+
+            <!-- Tabela Barbearias -->
+            <div class="dashboard-card mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-gold m-0"><i class="bi bi-shop"></i> Barbearias Cadastradas</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-custom">
+                        <thead>
+                            <tr><th>Nome</th><th>Localização</th><th>Status</th><th>Ações</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Navalha de Ouro</td><td>Centro</td><td><span class="badge bg-success">Ativo</span></td><td><button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Editar</button> <button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Excluir</button></td></tr>
+                            <tr><td>Barbearia Ribeiro</td><td>Jardim América</td><td><span class="badge bg-success">Ativo</span></td><td><button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Editar</button> <button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Excluir</button></td></tr>
+                            <tr><td>Cortes & Cia Elite</td><td>Norte</td><td><span class="badge bg-warning">Pendente</span></td><td><button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Editar</button> <button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Excluir</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tabela Usuários -->
+            <div class="dashboard-card">
+                <h5 class="text-gold mb-3"><i class="bi bi-people"></i> Usuários</h5>
+                <div class="table-responsive">
+                    <table class="table table-custom">
+                        <thead>
+                            <tr><th>Nome</th><th>E-mail</th><th>Tipo</th><th>Ações</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>João Silva</td><td>joao@email.com</td><td>Cliente</td><td><button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Editar</button></td></tr>
+                            <tr><td>Carlos Barbeiro</td><td>carlos@barbearia.com</td><td>Barbeiro</td><td><button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Editar</button></td></tr>
+                            <tr><td>Admin</td><td>admin@elbigdom.com</td><td>Admin</td><td><button class="btn-ghost" style="padding:4px 12px;font-size:.7rem;">Editar</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== PERFIL CLIENTE (NOVO - MAIS BONITO) ===== -->
+    <main id="perfil" class="page-content">
+        <section class="inner-hero" style="padding-bottom: 0; margin-bottom: 0; border-bottom: none;">
+            <div class="section-tag"><i class="bi bi-person"></i> Área do Cliente</div>
+            <h2>Meu <em>Perfil</em></h2>
+            <p>Gerencie seus dados, agendamentos e comentários.</p>
+        </section>
+
+        <div class="container pb-5" style="margin-top: -40px;">
+            <!-- CAPA E AVATAR -->
+            <div class="profile-header-card">
+                <div class="profile-cover">
+                    <div class="profile-cover-overlay"></div>
+                </div>
+                <div class="profile-avatar-wrapper">
+                    <img id="profile-avatar-img" src="" alt="Avatar" class="profile-avatar">
+                    <label for="avatar-upload" class="btn-avatar-upload">
+                        <i class="bi bi-camera"></i>
+                    </label>
+                    <input type="file" id="avatar-upload" accept="image/*" style="display:none;">
+                </div>
+                <div class="profile-name-title">
+                    <h3 id="profile-display-name">Usuário</h3>
+                    <p class="text-muted"><i class="bi bi-envelope"></i> <span id="profile-display-email">email@email.com</span></p>
+                </div>
+            </div>
+
+            <!-- ESTATÍSTICAS DO PERFIL -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="profile-stat-card">
+                        <span class="stat-icon"><i class="bi bi-scissors"></i></span>
+                        <div>
+                            <span class="stat-number" id="stat-total-cortes">12</span>
+                            <span class="stat-label">Cortes Realizados</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="profile-stat-card">
+                        <span class="stat-icon"><i class="bi bi-calendar-heart"></i></span>
+                        <div>
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Agendamentos Pendentes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="profile-stat-card">
+                        <span class="stat-icon"><i class="bi bi-star-fill" style="color: var(--gold);"></i></span>
+                        <div>
+                            <span class="stat-number">4.9</span>
+                            <span class="stat-label">Avaliação Média</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTEÚDO PRINCIPAL -->
+            <div class="row g-4">
+                <!-- Coluna esquerda: Edição de dados -->
+                <div class="col-lg-4">
+                    <div class="dashboard-card profile-edit-card">
+                        <h5 class="text-gold"><i class="bi bi-pencil-square"></i> Editar Dados</h5>
+                        <hr class="border-secondary">
+                        <div class="field-group">
+                            <label>Nome Completo</label>
+                            <input type="text" id="perfil-nome" class="form-control" placeholder="Seu nome" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                        </div>
+                        <div class="field-group">
+                            <label>E-mail</label>
+                            <input type="email" id="perfil-email" class="form-control" placeholder="seu@email.com" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                        </div>
+                        <div class="field-group">
+                            <label>Telefone</label>
+                            <input type="text" id="perfil-telefone" class="form-control" placeholder="(63) 99999-9999" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                        </div>
+                        <button class="btn-primary w-100" onclick="salvarPerfil()"><i class="bi bi-check2-circle"></i> Salvar Alterações</button>
+                        <button class="btn-ghost w-100 mt-2" onclick="alterarSenha()"><i class="bi bi-key"></i> Alterar Senha</button>
+                    </div>
+                </div>
+
+                <!-- Coluna direita: Agendamentos e Comentários -->
+                <div class="col-lg-8">
+                    <!-- Histórico de agendamentos -->
+                    <div class="dashboard-card mb-4">
+                        <h5 class="text-gold"><i class="bi bi-calendar3"></i> Meus Agendamentos</h5>
+                        <div id="lista-agendamentos" class="appointment-timeline">
+                            <p class="text-muted text-center py-3">Nenhum agendamento ainda. <br> <a href="#" onclick="navigate('agendamento')" style="color:var(--gold);">Agendar agora →</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Comentários -->
+                    <div class="dashboard-card">
+                        <h5 class="text-gold"><i class="bi bi-chat-dots"></i> Minhas Avaliações</h5>
+                        <div id="lista-comentarios" class="comment-feed">
+                            <p class="text-muted text-center py-3">Nenhum comentário ainda. Compartilhe sua experiência!</p>
+                        </div>
+                        <form id="form-comentario" onsubmit="adicionarComentario(event)">
+                            <div class="field-group" style="margin-bottom: 12px;">
+                                <label>Deixe sua avaliação</label>
+                                <textarea id="novo-comentario" class="form-control" rows="2" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);" placeholder="O que você achou do atendimento?"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-100"><i class="bi bi-send"></i> Publicar Comentário</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== BARBEIRO DASHBOARD ===== -->
+    <main id="barbeiro" class="page-content">
+        <section class="inner-hero">
+            <div class="section-tag"><i class="bi bi-scissors"></i> Área do Barbeiro</div>
+            <h2>Dashboard da <em>Barbearia</em></h2>
+            <p>Gerencie seus agendamentos, serviços e funcionários.</p>
+        </section>
+
+        <div class="container pb-5">
+            <!-- Resumo -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3 col-sm-6">
+                    <div class="dashboard-card text-center">
+                        <div class="card-icon"><i class="bi bi-calendar-check"></i></div>
+                        <div class="card-number">7</div>
+                        <div class="card-label">Agendamentos Hoje</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="dashboard-card text-center">
+                        <div class="card-icon"><i class="bi bi-people"></i></div>
+                        <div class="card-number">24</div>
+                        <div class="card-label">Clientes no Mês</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="dashboard-card text-center">
+                        <div class="card-icon"><i class="bi bi-currency-dollar"></i></div>
+                        <div class="card-number">R$ 3.240</div>
+                        <div class="card-label">Receita Mensal</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="dashboard-card text-center">
+                        <div class="card-icon"><i class="bi bi-star"></i></div>
+                        <div class="card-number">4.9</div>
+                        <div class="card-label">Avaliação Média</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="dashboard-card">
+                        <h5 class="text-gold"><i class="bi bi-clock"></i> Agendamentos de Hoje</h5>
+                        <ul class="list-group list-group-flush" style="background:transparent;">
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">09:00 - João Silva <span class="badge bg-success">Confirmado</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">11:30 - Carlos Souza <span class="badge bg-warning">Pendente</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">14:00 - Pedro Oliveira <span class="badge bg-success">Confirmado</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">16:20 - Lucas Mendes <span class="badge bg-secondary">Cancelado</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="dashboard-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="text-gold"><i class="bi bi-tags"></i> Serviços Oferecidos</h5>
+                            <button class="btn-primary" style="padding:6px 14px;font-size:.75rem;" onclick="showToast('Novo serviço adicionado (simulação).')">+ Adicionar</button>
+                        </div>
+                        <ul class="list-group list-group-flush" style="background:transparent;">
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">Corte de Cabelo <span class="text-muted">R$ 50,00</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">Barba Completa <span class="text-muted">R$ 40,00</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">Combo (Cabelo+Barba) <span class="text-muted">R$ 80,00</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="dashboard-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="text-gold"><i class="bi bi-person-badge"></i> Barbeiros</h5>
+                            <button class="btn-primary" style="padding:6px 14px;font-size:.75rem;" onclick="showToast('Novo barbeiro adicionado (simulação).')">+ Adicionar</button>
+                        </div>
+                        <ul class="list-group list-group-flush" style="background:transparent;">
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">Carlos Barbeiro <span class="badge bg-success">Ativo</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center" style="background:transparent;border-color:var(--border-2);color:var(--text);">Rafael Silva <span class="badge bg-warning">Férias</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="dashboard-card">
+                        <h5 class="text-gold"><i class="bi bi-clock-history"></i> Horários de Funcionamento</h5>
+                        <ul class="list-group list-group-flush" style="background:transparent;">
+                            <li class="list-group-item d-flex justify-content-between" style="background:transparent;border-color:var(--border-2);color:var(--text);">Segunda - Sexta <span>08:00 - 20:00</span></li>
+                            <li class="list-group-item d-flex justify-content-between" style="background:transparent;border-color:var(--border-2);color:var(--text);">Sábado <span>09:00 - 18:00</span></li>
+                            <li class="list-group-item d-flex justify-content-between" style="background:transparent;border-color:var(--border-2);color:var(--text);">Domingo <span>Fechado</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== PAGAMENTO ===== -->
+    <main id="pagamento" class="page-content">
+        <section class="inner-hero">
+            <div class="section-tag"><i class="bi bi-credit-card"></i> Finalizar Compra</div>
+            <h2>Pagamento do <em>Agendamento</em></h2>
+            <p>Confirme os dados e escolha a forma de pagamento.</p>
+        </section>
+
+        <div class="container pb-5">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="payment-summary" id="resumo-pagamento">
+                        <h5 class="text-gold">Resumo do Agendamento</h5>
+                        <hr class="border-secondary">
+                        <p><strong>Barbearia:</strong> <span id="pag-barbearia">-</span></p>
+                        <p><strong>Serviço:</strong> <span id="pag-servico">-</span></p>
+                        <p><strong>Data:</strong> <span id="pag-data">-</span></p>
+                        <p><strong>Horário:</strong> <span id="pag-horario">-</span></p>
+                        <p><strong>Valor:</strong> <span class="text-gold" style="font-size:1.4rem;font-weight:700;" id="pag-valor">R$ 50,00</span></p>
+                        <button class="btn-ghost w-100" onclick="navigate('agendamento')">← Voltar e editar</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="form-wrap">
+                        <h5 class="text-gold mb-3">Escolha a forma de pagamento</h5>
+                        <div class="payment-method-option active" onclick="selectPayment(this)">
+                            <i class="bi bi-credit-card fs-4 text-gold"></i>
+                            <span>Cartão de Crédito</span>
+                        </div>
+                        <div class="payment-method-option" onclick="selectPayment(this)">
+                            <i class="bi bi-barcode fs-4 text-gold"></i>
+                            <span>Boleto Bancário</span>
+                        </div>
+                        <div class="payment-method-option" onclick="selectPayment(this)">
+                            <i class="bi bi-qr-code fs-4 text-gold"></i>
+                            <span>PIX</span>
+                        </div>
+
+                        <div id="cartao-fields" class="mt-3">
+                            <div class="field-group">
+                                <label>Número do Cartão</label>
+                                <input type="text" class="form-control" placeholder="0000 0000 0000 0000" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="field-group">
+                                        <label>Validade</label>
+                                        <input type="text" class="form-control" placeholder="MM/AA" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="field-group">
+                                        <label>CVV</label>
+                                        <input type="text" class="form-control" placeholder="123" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label>Nome no Cartão</label>
+                                <input type="text" class="form-control" placeholder="Como está impresso" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                            </div>
+                            <div class="field-group">
+                                <label>CPF do Titular</label>
+                                <input type="text" class="form-control" placeholder="000.000.000-00" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                            </div>
+                        </div>
+
+                        <div id="boleto-fields" class="mt-3" style="display:none;">
+                            <p class="text-muted">Após finalizar, você receberá o boleto por e-mail.</p>
+                            <div class="field-group">
+                                <label>E-mail para envio</label>
+                                <input type="email" class="form-control" value="joao@email.com" style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                            </div>
+                        </div>
+
+                        <div id="pix-fields" class="mt-3" style="display:none;">
+                            <p class="text-muted">Escaneie o QR Code com seu banco ou copie o código PIX.</p>
+                            <div class="bg-dark p-4 text-center" style="border-radius:var(--radius);">
+                                <i class="bi bi-qr-code" style="font-size:4rem;color:var(--gold);"></i>
+                                <p class="text-muted small mt-2">QR Code gerado para o valor de R$ 50,00</p>
+                            </div>
+                            <div class="field-group mt-2">
+                                <label>Código PIX (copiar)</label>
+                                <input type="text" class="form-control" value="00020126360014BR.GOV.BCB.PIX0114... (simulação)" readonly style="background:var(--surface-2);border-color:var(--border-2);color:var(--text);">
+                            </div>
+                        </div>
+
+                        <button class="btn-submit-form mt-3" onclick="finalizarPagamento()">
+                            <span>Finalizar Pagamento</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-logo"><span class="logo-mark">✦</span> El Bigdom</div>
+            <p>© 2025 El Bigdom. Todos os direitos reservados.</p>
+            <p class="footer-sub">Plataforma Premium de Barbearias • Palmas, TO</p>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL LOGIN ===== -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-panel">
+            <button class="modal-close" onclick="toggleModal('login-modal')">✕</button>
+            <div class="modal-header">
+                <div class="modal-logo"><span class="logo-mark">✦</span></div>
+                <h2>Bem-vindo de volta</h2>
+                <p>Entre para gerenciar seus agendamentos.</p>
+            </div>
+            <form onsubmit="fazerLogin(event)" autocomplete="off">
+                <div class="field-group">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" required placeholder="cliente@email.com">
+                </div>
+                <div class="field-group">
+                    <label for="login-senha">Senha</label>
+                    <input type="password" id="login-senha" required placeholder="••••••••">
+                </div>
+                <div class="field-group">
+                    <label for="login-perfil">Perfil (simulação)</label>
+                    <div class="select-wrap">
+                        <select id="login-perfil" required>
+                            <option value="cliente">Cliente</option>
+                            <option value="barbeiro">Barbeiro</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                        <span class="select-arrow">↓</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit-form">
+                    <span>Entrar na Plataforma</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </form>
+            <p class="modal-footer-text">Ainda não tem conta? <a href="#">Cadastre-se</a></p>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
